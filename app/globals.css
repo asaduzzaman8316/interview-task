@@ -24,3 +24,45 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+@layer utilities {
+  .animate-beam-spin {
+    animation: beam-spin 10s linear infinite;
+  }
+  
+  .animate-text-reveal-1 {
+    animation: text-reveal 10s linear infinite;
+    animation-delay: 2.5s;
+  }
+  
+  .animate-text-reveal-2 {
+    animation: text-reveal 10s linear infinite;
+    animation-delay: 6.5s;
+    /* Ensure it starts invisible */
+    opacity: 0; 
+  }
+}
+
+@keyframes beam-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes text-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  10%, 20% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  25%, 100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
